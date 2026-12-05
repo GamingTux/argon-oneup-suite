@@ -1,0 +1,32 @@
+Architectures: all arm64
+Codename: stable
+Components: main
+Date: Sat, 05 Dec 2026 13:01:50 +0000
+Description: Argon ONE UP Debian Package Repository
+Label: Argon ONE UP Suite
+Origin: Argon ONE UP
+Suite: stable
+MD5Sum:
+ 4a112b60562895ebc302f1606cea1efd              210 Release
+ 6cec742530f8cfe4601f2e1a5b035e41            13570 main/binary-all/Packages
+ 23039aeb08b8193c43c0452346fa73ac             4990 main/binary-all/Packages.gz
+ 53ded957cd2408495f1fe99974f9b9b3            16675 main/binary-arm64/Packages
+ cc3eadaadc8d38f94d7dacadf71f1b83             6005 main/binary-arm64/Packages.gz
+SHA1:
+ ed0694860bfe94d615cf5c326078b891a52cced1              210 Release
+ 18411d9d062be97c59560f07468d082a03dcea24            13570 main/binary-all/Packages
+ c232e499a7f4591223fd27d98420887e8b9aa0e5             4990 main/binary-all/Packages.gz
+ dae8aaabaad0158af383ab68c24cb8986979fe61            16675 main/binary-arm64/Packages
+ 30a483c2ea5fbadaa6c7591a61bd1987ac88af50             6005 main/binary-arm64/Packages.gz
+SHA256:
+ 87df64b0c1dc56b79b2943bd93f20adaa48e2953a123a51825aeb36041a68f06              210 Release
+ a125411ea6ecc852a5b7512e3f2f6feee2571014a3385ad790c16bc01c987a1c            13570 main/binary-all/Packages
+ a1e818895baa8a95cdac41951de63dde223510c3cd4192982445ce784e8107c1             4990 main/binary-all/Packages.gz
+ 1b5583f2fdf9a26ef3b600cd92cc34bafc38bfa7b4475e77d7e3570facef392b            16675 main/binary-arm64/Packages
+ 6045a04e7246e5d6f8f786c95ace86f204ef5b2f72573a8aa19a36890cfad65d             6005 main/binary-arm64/Packages.gz
+SHA512:
+ 4c6f2d14b2a95a80962ef62b66e35f622a3114a02c22261599453a01a44b43d0ee4f6c8c21fc40b7b308dcb5f04b5545bc77ca7119ce5309f5ee934c2b0b80c6              210 Release
+ f5a1a943d27006b72fbd5bc8c1b9f9c99f1a8d7570d2d0677b02aac60bcfaed5266776b4d58020cf4e75d3318a6764f4adc3b50b0e9650f3ce7a9676f1044e15            13570 main/binary-all/Packages
+ d91f999ce65c4a82028874a6a17481529e8e17122a98f78e8089dc7468fd6c37c8e24c94bd214241649f09a43dca1d3dc63e42216890ac7670e7359d9a90904b             4990 main/binary-all/Packages.gz
+ c1845fc35ada46149081d895cdcb5c42860af31bd2f24fdefbac6a3a30b015a1729b823cc756e113b866e213a090a5fea050d97e2dce2671d69473ede6264040            16675 main/binary-arm64/Packages
+ 3ebf1bd7e0b1df663d941ca644b1cdb4df3bac18b282f9ec47414d86786b044bf79ebe4652524e3e84e554d42f12e37af28306c5ee584bbb8c1b98315cd482cd             6005 main/binary-arm64/Packages.gz
