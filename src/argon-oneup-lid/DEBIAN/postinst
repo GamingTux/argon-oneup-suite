@@ -35,6 +35,11 @@ if [ -n "$BOOT_DIR" ]; then
         udevadm settle 2>/dev/null || true
         udevadm trigger --subsystem-match=input --action=add 2>/dev/null || true
     fi
+
+    # Immediately disable legacy RP1 GPIO wakeup on live systems (avoids -ENXIO aborting S2RAM before reboot)
+    if [ -w /sys/devices/platform/lid_switch/power/wakeup ]; then
+        echo disabled > /sys/devices/platform/lid_switch/power/wakeup 2>/dev/null || true
+    fi
 fi
 
 echo "[argon-oneup-lid] Hardware lid switch overlay configured and loaded successfully."

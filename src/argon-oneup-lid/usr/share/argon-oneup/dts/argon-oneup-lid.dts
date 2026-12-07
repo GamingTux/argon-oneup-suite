@@ -32,7 +32,9 @@
                     linux,code = <0x00>;         /* SW_LID */
                     debounce-interval = <0x32>;  /* 50 ms */
                     gpios = <&rp1_gpio 27 1>;    /* 1 = GPIO_ACTIVE_LOW */
-                    wakeup-source;
+                    /* Note: wakeup-source intentionally omitted — RP1 GPIOs do not
+                     * support hardware IRQ wake in BCM2712 S2RAM and return -ENXIO,
+                     * which would abort system suspend. */
                 };
             };
         };
