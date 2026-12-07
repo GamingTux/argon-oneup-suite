@@ -8,6 +8,7 @@ hardware timeout bug while keeping full microSD card hotplugging and booting.
 """
 
 import os
+import re
 import sys
 import glob
 import gzip
@@ -19,6 +20,24 @@ import subprocess
 
 OLD_FREQS = struct.pack("<IIII", 400000, 300000, 200000, 100000)
 NEW_FREQS = struct.pack("<IIII", 400000, 400000, 400000, 400000)
+UPSTREAM_FIX_MIN_VER = (6, 18, 66)
+
+
+def parse_kernel_version(data):
+    """Extracts (major, minor, patch) from the embedded Linux version banner."""
+    m = re.search(rb"Linux version (\d+)\.(\d+)\.(\d+)", data)
+    if m:
+        return (int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    return None
+
+
+def has_native_mmc_fix(data):
+    """
+    Returns True if the kernel already includes the upstream BCM2712 400kHz
+    minimum SDHCI clock fix (commit ac8759af, shipped in Raspberry Pi Linux >= 6.18.66).
+    """
+    ver = parse_kernel_version(data)
+    return ver is not None and ver >= UPSTREAM_FIX_MIN_VER
 
 def find_kernels():
     paths = set(glob.glob("/boot/firmware/kernel*.img") +
@@ -80,6 +99,8 @@ def patch_kernel(path):
     data, comp_type = read_kernel_raw(path)
     if data is None or comp_type == "error":
         return "READ_ERROR"
+    if has_native_mmc_fix(data):
+        return "NATIVE_FIXED"
     if NEW_FREQS in data:
         return "ALREADY_PATCHED"
     if data.count(OLD_FREQS) == 1:
@@ -106,6 +127,9 @@ def get_kernel_status(path):
     data, _ = read_kernel_raw(path)
     if data is None:
         return "READ_ERROR"
+    if has_native_mmc_fix(data):
+        ver = parse_kernel_version(data)
+        return f"NATIVE_FIX (Linux {ver[0]}.{ver[1]}.{ver[2]} >= 6.18.66)"
     if NEW_FREQS in data:
         return "PATCHED"
     if OLD_FREQS in data:
@@ -155,7 +179,7 @@ def print_status():
         print("  No Raspberry Pi kernel images found in /boot.")
     for k in kernels:
         stat = get_kernel_status(k)
-        indicator = "[ OK ]" if stat == "PATCHED" else ("[WARN]" if stat == "UNPATCHED" else "[????]")
+        indicator = "[ OK ]" if (stat == "PATCHED" or stat.startswith("NATIVE_FIX")) else ("[WARN]" if stat == "UNPATCHED" else "[????]")
         print(f"  {indicator} {k}: {stat}")
     print("==================================================")
 
@@ -166,6 +190,8 @@ def apply_all():
         res = patch_kernel(k)
         if res == "PATCHED":
             print(f"[cm5-mmc-fix] Patched mmc_rescan freqs[] in {k}")
+        elif res == "NATIVE_FIXED":
+            print(f"[cm5-mmc-fix] Skipping {k}: upstream BCM2712 400kHz MMC fix already built-in (>= 6.18.66)")
         elif res == "ALREADY_PATCHED":
             print(f"[cm5-mmc-fix] Already patched: {k}")
         elif res == "PATTERN_NOT_FOUND":
