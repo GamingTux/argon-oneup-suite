@@ -42,5 +42,43 @@ if [ -n "$BOOT_DIR" ]; then
     fi
 fi
 
+# Enable native Hardware S2RAM lid-open wakeup via HDMI1 Hotplug Attach (WAKE_SOURCES=0x00010000)
+# The Argon ONE UP hall-effect sensor toggles HDMI1 HPD (0 when closed, 1 when opened),
+# allowing BCM2712's Always-On (AON) block to wake directly from deep sleep on lid open.
+if [ "${1:-configure}" = "configure" ] && \
+   [ "$(stat -c %d:%i / 2>/dev/null)" = "$(stat -c %d:%i /proc/1/root/. 2>/dev/null)" ] && \
+   [ -r /proc/device-tree/chosen/bootloader/suspend-to-ram ] && \
+   [ "$(od -An -tx1 /proc/device-tree/chosen/bootloader/suspend-to-ram 2>/dev/null | tr -d ' \t\r\n')" = "00000001" ] && \
+   command -v rpi-eeprom-config >/dev/null 2>&1; then
+    EEPROM_CUR=$(mktemp)
+    EEPROM_NEW=$(mktemp)
+    if rpi-eeprom-config > "$EEPROM_CUR" 2>/dev/null && [ -s "$EEPROM_CUR" ]; then
+        if grep -q "^[[:space:]]*WAKE_SOURCES=" "$EEPROM_CUR"; then
+            CUR_WAKE=$(grep -E "^[[:space:]]*WAKE_SOURCES=" "$EEPROM_CUR" | tail -n1 | cut -d= -f2 | tr -d '[:space:]')
+            if [[ "$CUR_WAKE" =~ ^(0[xX][0-9a-fA-F]+|[0-9]+)$ ]] && (( (CUR_WAKE & 0x00010000) != 0 )); then
+                echo "[argon-oneup-lid] Native S2RAM lid-open wakeup (WAKE_SOURCES=${CUR_WAKE}) already enabled in EEPROM."
+            else
+                echo "[argon-oneup-lid] Note: Custom WAKE_SOURCES=${CUR_WAKE} already set in EEPROM (kept; add bit 0x00010000 for S2RAM lid-open wakeup)."
+            fi
+        else
+            cp "$EEPROM_CUR" "$EEPROM_NEW"
+            if [ "$(tail -c1 "$EEPROM_NEW" | wc -l)" -eq 0 ]; then
+                printf '\n' >> "$EEPROM_NEW"
+            fi
+            LAST_ESEC=$(grep -E '^[[:space:]]*\[[^]]+\]' "$EEPROM_NEW" | tail -n1 | tr -d '[:space:]' || true)
+            if [ -n "$LAST_ESEC" ] && [ "$LAST_ESEC" != "[all]" ]; then
+                printf '\n[all]\n' >> "$EEPROM_NEW"
+            fi
+            echo "WAKE_SOURCES=0x00010000" >> "$EEPROM_NEW"
+            if rpi-eeprom-config --apply "$EEPROM_NEW" >/dev/null 2>&1; then
+                echo "[argon-oneup-lid] Enabled native S2RAM lid-open wakeup (WAKE_SOURCES=0x00010000) in bootloader EEPROM. Reboot once to activate."
+            else
+                echo "[argon-oneup-lid] WARNING: Could not stage WAKE_SOURCES=0x00010000 in EEPROM; add it manually via 'sudo rpi-eeprom-config --edit'."
+            fi
+        fi
+    fi
+    rm -f "$EEPROM_CUR" "$EEPROM_NEW"
+fi
+
 echo "[argon-oneup-lid] Hardware lid switch overlay configured and loaded successfully."
 exit 0

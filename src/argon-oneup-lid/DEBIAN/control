@@ -1,5 +1,5 @@
 Package: argon-oneup-lid
-Version: 1.3.5
+Version: 1.3.6
 Architecture: all
 Maintainer: GamingTux <gamingtux@users.noreply.github.com>
 Recommends: raspi-utils-dt | raspberrypi-utils
@@ -9,4 +9,6 @@ Homepage: https://github.com/GamingTux/argon-oneup-suite
 Description: Argon ONE UP Laptop Hardware Lid Switch Integration
  Integrates the physical Hall-effect magnetic lid switch on GPIO 27
  into the standard Linux input subsystem (EV_SW, SW_LID) via a Device Tree Overlay.
- Automatically configures config.txt and activates the overlay at runtime.
+ Automatically configures config.txt, activates the overlay at runtime, and enables
+ native Hardware S2RAM lid-open wakeup (WAKE_SOURCES=0x00010000 via HDMI1 HPD) on
+ S2RAM-capable BCM2712 bootloaders.
