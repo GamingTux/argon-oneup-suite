@@ -58,6 +58,8 @@ jobs:
           find src extras -type f -name "postrm" -exec bash -n {} +
           find src extras -type f -name "prerm" -exec bash -n {} +
           bash -n src/argon-oneup-backlight/usr/sbin/argon-backlight-init
+          bash -n src/rpi-vc4-edp/usr/bin/rpi-vc4-edp
+          sh -n src/rpi-vc4-edp/etc/kernel/postinst.d/zz-rpi-vc4-edp
           bash -n extras/ksystemstats-rpi5-fix/usr/bin/ksystemstats-cpuinfo-gen
           sh -n src/argon-oneup-essentials/usr/sbin/argon-essentials-apply
 

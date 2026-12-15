@@ -3,7 +3,7 @@ set -e
 
 if [ "$1" = "configure" ]; then
     if [ -x /usr/bin/rpi-vc4-edp ]; then
-        /usr/bin/rpi-vc4-edp patch "$(uname -r)" || true
+        /usr/bin/rpi-vc4-edp patch-active || true
     fi
 fi
 
