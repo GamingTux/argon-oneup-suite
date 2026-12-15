@@ -102,7 +102,7 @@ Measured on the **Argon ONE UP Laptop** (Raspberry Pi Compute Module 5 Lite, 8 G
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Desktop Idle** *(Labwc active, 70% Display, Wi-Fi connected)* | **8.39 W** | `8.26 .. 8.85 W` | `-712 mA` | `40.5 – 42.1 °C` | **~ 6.4 – 6.6 Hours** |
 | **Full CPU Stress Load** *(4× Cortex-A76 @ 100%, 2.80 GHz)* | **16.57 W** | `14.12 .. 17.56 W` | `-1438 mA` | `52.0 – 61.4 °C` | **~ 3.2 – 3.4 Hours** |
-| **Fake-Sleep Standby (Steady-State)** *(Display off, C1–C3 WFI, USB & ETH PHY suspended)* | **3.34 W** | **`3.10 .. 3.55 W`** | **`-278 mA`** | `36.6 – 38.8 °C` | **~ 16.0 – 17.2 Hours** |
+| **Userspace Standby (non-S2RAM kernel)** *(Display off, C1–C3 WFI, USB & ETH PHY suspended)* | **3.34 W** | **`3.10 .. 3.55 W`** | **`-278 mA`** | `36.6 – 38.8 °C` | **~ 16.0 – 17.2 Hours** |
 
 ### 2. Debian 13 Trixie with KDE Plasma 6 (Wayland)
 
@@ -110,7 +110,7 @@ Measured on the **Argon ONE UP Laptop** (Raspberry Pi Compute Module 5 Lite, 8 G
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Desktop Idle** *(KDE Plasma 6 active, 70% Display)* | **9.54 W** | `9.41 .. 9.88 W` | `-767 mA` | `33.6 – 36.4 °C` | **~ 5.6 – 5.8 Hours** |
 | **Full CPU Stress Load** *(4× Cortex-A76 @ 100%, 2.80 GHz)* | **15.24 W** | `14.70 .. 16.40 W` | `-1240 mA` | `44.1 – 52.4 °C` | **~ 3.5 – 3.6 Hours** |
-| **Fake-Sleep Standby (Steady-State)** | **3.46 W** | **`3.28 .. 3.59 W`** | **`-275 mA`** | `34.2 – 37.5 °C` | **~ 15.5 – 16.8 Hours** |
+| **Userspace Standby (non-S2RAM kernel)** | **3.46 W** | **`3.28 .. 3.59 W`** | **`-275 mA`** | `34.2 – 37.5 °C` | **~ 15.5 – 16.8 Hours** |
 
 ### 3. Native Hardware Suspend-to-RAM (S2RAM `deep`) vs. Power-Off (Kernel `6.18.67+rpt-rpi-2712`, `2026-12-02` Bootloader)
 
