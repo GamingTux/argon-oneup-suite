@@ -1,0 +1,337 @@
+Package: argon-oneup-backlight
+Version: 1.3.11+git116.3052b12
+Architecture: all
+Maintainer: GamingTux <gamingtux@users.noreply.github.com>
+Depends: ddcci-dkms (>= 0.4.5), linux-headers-rpi-2712 | linux-headers-raspi | linux-headers-arm64 | linux-headers-rpi-v8 | linux-headers-generic
+Suggests: brightnessctl
+Filename: pool/main/argon-oneup-backlight_1.3.11+git116.3052b12_all.deb
+Size: 2956
+MD5sum: c162e473e3c20a595dc248ee218ab041
+SHA1: f40064552ef506b54853fc7f471bd9f2430f1ea6
+SHA256: d7dc8985f2e289aab67e47637f08238bd4d97c9a1375927f816e6e9cd6821a67
+Section: misc
+Priority: optional
+Homepage: https://github.com/GamingTux/argon-oneup-suite
+Description: Standard Linux Backlight Driver Integration for Argon ONE UP
+ Bridges the internal DDC/CI display on eDP-1 / HDMI-A-2 (I2C bus 14) to the standard
+ Linux /sys/class/backlight subsystem, providing universal hardware
+ brightness keys, slider, and OSD support across all desktop environments
+ (KDE Plasma, Raspberry Pi OS Labwc/Wayfire, GNOME, XFCE, etc.).
+
+Package: argon-oneup-battery
+Version: 1.3.6+git116.3052b12
+Architecture: all
+Maintainer: GamingTux <gamingtux@users.noreply.github.com>
+Depends: dkms, make, device-tree-compiler, i2c-tools, linux-headers-rpi-2712 | linux-headers-raspi | linux-headers-arm64 | linux-headers-rpi-v8 | linux-headers-generic
+Recommends: lm-sensors
+Filename: pool/main/argon-oneup-battery_1.3.6+git116.3052b12_all.deb
+Size: 18626
+MD5sum: ae5267eca26ce1eed539a6e657466772
+SHA1: fab724e3b40a875ff0911a0123258d6afe8b8e0d
+SHA256: 895befeb7304c820ed3ae9c4be903d7edee842fb32a32e26ea87e37f6cabb77f
+Section: hardware
+Priority: optional
+Homepage: https://github.com/GamingTux/argon-oneup-suite
+Description: Argon ONE UP Laptop Battery & Power Management Driver
+ Native Linux kernel power_supply driver for the Argon ONE UP
+ Raspberry Pi CM5 laptop battery management IC (0x64).
+ Exposes BAT0 (percentage, voltage, current, power, temperature,
+ cycle count, health, dynamic battery runtime) and AC0 (online status)
+ to the desktop environment (UPower, systemd-logind, desktop panels).
+ Includes DKMS automatic build, Device Tree overlay, and config.txt auto-configuration.
+
+Package: argon-oneup-essentials
+Version: 1.4.2+git116.3052b12
+Architecture: all
+Maintainer: GamingTux <gamingtux@users.noreply.github.com>
+Filename: pool/main/argon-oneup-essentials_1.4.2+git116.3052b12_all.deb
+Size: 7214
+MD5sum: 43e9d5e00fbe2815447b696a1bb00d57
+SHA1: dd5a7be1d058463b6b49d972900c1f35bf8dfeb8
+SHA256: 481fbaa79c0210c8815cd74279ee45a323f1b65aaa4b78938c805f014f0fc238
+Section: admin
+Priority: optional
+Homepage: https://github.com/GamingTux/argon-oneup-suite
+Description: Essential hardware configuration and APT repository for Argon ONE UP laptop
+ Sets up the official Argon ONE UP APT repository and ensures essential hardware
+ configuration parameters are written to /boot/firmware/config.txt:
+  - External display-lid Wi-Fi/BT antenna selection (dtparam=ant2)
+  - M.2 NVMe PCIe Gen 3 full-speed mode (dtparam=nvme, pciex1_gen=3)
+  - Hardware I2C bus enablement (dtparam=i2c_arm=on)
+  - 4-stage quiet blower fan curve with 5C hysteresis
+  - Webcam audio endpoint quirk (eliminates 1.5s boot hang)
+  - Disables dummy CSI camera nodes (pisp_be) & silent internal HDMI audio sink
+  - Power saving standby for unused onboard CM5 Gigabit Ethernet PHY
+  - Official APT archive keyring and sources list
+
+Package: argon-oneup-lid
+Version: 1.3.6+git116.3052b12
+Architecture: all
+Maintainer: GamingTux <gamingtux@users.noreply.github.com>
+Recommends: raspi-utils-dt | raspberrypi-utils
+Filename: pool/main/argon-oneup-lid_1.3.6+git116.3052b12_all.deb
+Size: 3304
+MD5sum: 9685c319199412894321f059ca84d118
+SHA1: feeb1c5fb5218cad05ff957995e38545fce54a25
+SHA256: 3fc48091364e89b03b34926e66b84c6557e8331acafca763782401f0675086e5
+Section: hardware
+Priority: optional
+Homepage: https://github.com/GamingTux/argon-oneup-suite
+Description: Argon ONE UP Laptop Hardware Lid Switch Integration
+ Integrates the physical Hall-effect magnetic lid switch on GPIO 27
+ into the standard Linux input subsystem (EV_SW, SW_LID) via a Device Tree Overlay.
+ Automatically configures config.txt, activates the overlay at runtime, and enables
+ native Hardware S2RAM lid-open wakeup (WAKE_SOURCES=0x00010000 via HDMI1 HPD) on
+ S2RAM-capable BCM2712 bootloaders.
+
+Package: argon-oneup-plasma-widget
+Version: 1.3.4+git116.3052b12
+Architecture: arm64
+Maintainer: GamingTux <gamingtux@users.noreply.github.com>
+Depends: plasma-desktop
+Recommends: argon-oneup-power-profiles (>= 1.3.4) | argon-power-profiles, argon-oneup-battery (>= 1.3.4)
+Filename: pool/main/argon-oneup-plasma-widget_1.3.4+git116.3052b12_arm64.deb
+Size: 60164
+MD5sum: 627c6271abbd50ebaa9d7b768eedde95
+SHA1: 74a019c0beae419e71b6b07b067361f7948cdea5
+SHA256: 79f8ce4eff2cd15ded88303213f62c513d82cb73a577501f0fef5b426e8fff27
+Section: kde
+Priority: optional
+Homepage: https://github.com/GamingTux/argon-oneup-suite
+Description: Argon ONE UP Dashboard Plasmoid for KDE Plasma 6
+ A custom, sleek desktop dashboard widget designed specifically for the
+ Argon ONE UP laptop running KDE Plasma. Provides real-time hardware telemetry:
+ per-core CPU clock, SoC temperature, CW2217 battery statistics (wattage, voltage,
+ health, cycle count), NVMe SSD temp, PWM fan state, and one-click power profile switching.
+ Uses a compiled Cortex-A76 telemetry probe (0.4ms) with zero idle CPU overhead.
+
+Package: argon-oneup-power-profiles
+Version: 1.3.4+git116.3052b12
+Architecture: all
+Maintainer: GamingTux <gamingtux@users.noreply.github.com>
+Depends: python3, python3-dbus, python3-gi, iw, systemd
+Conflicts: power-profiles-daemon, rpi-power-profiles, argon-power-profiles (<< 1.3.4+git116.3052b12)
+Replaces: power-profiles-daemon, rpi-power-profiles, argon-power-profiles (<< 1.3.4+git116.3052b12)
+Provides: power-profiles-daemon, rpi-power-profiles, argon-power-profiles (= 1.3.4+git116.3052b12)
+Filename: pool/main/argon-oneup-power-profiles_1.3.4+git116.3052b12_all.deb
+Size: 8890
+MD5sum: 52f355c3f6252261f4e98b8aa6f1143a
+SHA1: 5f6b94e116e415e04ce09eee461a0e0443639d63
+SHA256: 1ff8660a88a6cac6ad30c4aacfc7e9b03d7d00c0b33e15e930c2b27915fbf894
+Section: admin
+Priority: optional
+Homepage: https://github.com/GamingTux/argon-oneup-suite
+Description: Hardware Power Profiles Daemon for Argon ONE UP Laptop
+ Drop-in replacement for power-profiles-daemon on the Argon ONE UP Laptop
+ (Raspberry Pi Compute Module 5) where ACPI platform drivers are absent.
+ Exports standard org.freedesktop.UPower.PowerProfiles and net.hadess.PowerProfiles
+ D-Bus APIs for KDE Plasma, GNOME, and powerprofilesctl.
+ Dynamically manages:
+  - CPU Governors (powersave @ 1500MHz, schedutil 1ms dynamic, performance @ max freq)
+  - PCIe ASPM & Kernel Workqueue Power Efficiency per profile
+  - WiFi Power Saving (powersave on / off)
+  - Display Backlight with per-profile memory and automatic restore
+
+Package: argon-oneup-sensors
+Version: 1.3.4+git116.3052b12
+Architecture: all
+Maintainer: GamingTux <gamingtux@users.noreply.github.com>
+Recommends: lm-sensors
+Filename: pool/main/argon-oneup-sensors_1.3.4+git116.3052b12_all.deb
+Size: 1502
+MD5sum: 5b9d0752989713c0b32d15c82db62b8d
+SHA1: 7faafb82ef08dfd76b535071140582224df0d3e5
+SHA256: e2e4e55395fb3dcc7a8d19a6ace15bcab7e2f2c3f4fe4e71c37b9d6e5a20bfdf
+Section: utils
+Priority: optional
+Homepage: https://github.com/GamingTux/argon-oneup-suite
+Description: Argon ONE UP & Raspberry Pi CM5 Hardware Sensors Mapping
+ Routes and aliases physical hardware sensors (CPU thermal, PWM fan RPM,
+ NVMe SSD temperature, CW2217 battery telemetry) via standard lm-sensors
+ configuration (/etc/sensors.d/argon-oneup.conf).
+ Compatible with all desktop environments, window managers, and servers.
+
+Package: argon-oneup-suite
+Version: 1.4.8+git116.3052b12
+Architecture: all
+Maintainer: GamingTux <gamingtux@users.noreply.github.com>
+Depends: argon-oneup-essentials (>= 1.4.1), argon-oneup-backlight (>= 1.3.4), argon-oneup-battery (>= 1.3.4), argon-oneup-lid (>= 1.3.6), argon-oneup-sensors (>= 1.3.4), argon-oneup-power-profiles (>= 1.3.4) | rpi-power-profiles (>= 1.0.0), argon-oneup-suspend (>= 1.3.4), rpi-suspend (>= 1.7.1), rpi-vc4-edp (>= 1.2.1), cm5-mmc-fix (>= 1.3.5)
+Suggests: argon-oneup-plasma-widget (>= 1.3.4), ksystemstats-rpi5-fix (>= 1.3.4), rpi-pishutdown (>= 1.3.4), argon-wfplug-batt (>= 1.3.4)
+Filename: pool/main/argon-oneup-suite_1.4.8+git116.3052b12_all.deb
+Size: 1134
+MD5sum: ba25a5461ede687fc40189c9fd2b48c1
+SHA1: 0baebcf91e4bf3a11b3f23fe41e3ce168434282d
+SHA256: 75c2eae06c1dbcb44f845fac675bd564929851319d1bc76c25812dbe74b355a8
+Section: metapackages
+Priority: optional
+Homepage: https://github.com/GamingTux/argon-oneup-suite
+Description: Complete hardware support suite for Argon ONE UP laptop
+ Metapackage that installs all core hardware drivers, services, and utilities for the
+ Argon ONE UP laptop (based on Raspberry Pi 5 / Compute Module 5).
+ Includes hardware essentials (antenna, NVMe Gen 3, blower fan curve, I2C, APT repo),
+ battery telemetry (CW2217), DDC/CI display backlight, magnetic lid switch,
+ power profiles daemon, standard lm-sensors hardware configuration,
+ rpi-suspend userspace sleep/standby manager, rpi-vc4-edp display patcher, and
+ cm5-mmc-fix empty microSD slot shutdown fix.
+ Fully system-agnostic: works across all Linux distributions and desktop environments.
+ Optional extensions (KDE widgets and Pi OS dialogs)
+ are available as separate packages in extras.
+
+Package: argon-oneup-suspend
+Version: 1.3.4+git116.3052b12
+Architecture: all
+Maintainer: GamingTux <gamingtux@users.noreply.github.com>
+Depends: rpi-suspend (>= 1.5.0)
+Recommends: argon-oneup-lid (>= 1.3.4), argon-oneup-backlight (>= 1.3.4), argon-oneup-battery (>= 1.3.4)
+Suggests: rpi-pishutdown (>= 1.3.4)
+Filename: pool/main/argon-oneup-suspend_1.3.4+git116.3052b12_all.deb
+Size: 2060
+MD5sum: c12a664061025a40364d16a97907f555
+SHA1: 048acf4ef7392f2fec4a68ff2d7761f6dad4099a
+SHA256: a4ad27d302431d0eed1ef12f8636b0b22e0c68eedaa014ff91d93968c1a4dae5
+Section: admin
+Priority: optional
+Homepage: https://github.com/GamingTux/argon-oneup-suite
+Description: Argon ONE UP Sleep, Standby & Clamshell Configuration
+ Configures and activates the Argon ONE UP laptop hardware profile for rpi-suspend:
+  - Selects argon-oneup hardware profile in /etc/rpi-suspend.conf.d/
+  - Internal eDP-1 display clamshell blanking & instant resume
+  - Keyboard & LED power cut on USB ports 6 & 7 during sleep
+  - Preserves TRRS 3.5mm headset combo jack button
+  - Enables lid wakeup and low-power sleep hooks
+
+Package: argon-wfplug-batt
+Version: 1.3.4+git116.3052b12
+Architecture: arm64
+Maintainer: GamingTux <gamingtux@users.noreply.github.com>
+Depends: wf-panel-pi, wfplug-batt
+Filename: pool/main/argon-wfplug-batt_1.3.4+git116.3052b12_arm64.deb
+Size: 19578
+MD5sum: de29dfb819461d7f838c513aecaf328e
+SHA1: a107705e08962b65b86ebc6b22ec785604912b2a
+SHA256: 9d38e9e43abbacabbb1583299a0b4ca3de70fe2e312015add23ceba068f84448
+Section: x11
+Priority: optional
+Homepage: https://github.com/GamingTux/argon-oneup-suite
+Description: Enhanced Battery Telemetry Widget for Raspberry Pi OS (wf-panel-pi)
+ Drop-in replacement for the standard wf-panel-pi battery plugin (libbatt.so)
+ on Raspberry Pi OS (rpd-labwc / Wayfire).
+ Dynamically reads and displays all available Linux /sys/class/power_supply/BAT*
+ telemetry attributes on mouseover in a structured order (status, remaining
+ runtime, power in Watts, current in Amps, voltage + design bounds, capacity
+ in Wh/mAh, health %, cycle count, temperature, and battery model/technology),
+ automatically hiding any unsupported fields. Also fixes upstream Cairo surface
+ memory leaks.
+
+Package: cm5-mmc-fix
+Version: 1.3.5+git116.3052b12
+Architecture: all
+Maintainer: GamingTux <gamingtux@users.noreply.github.com>
+Depends: python3
+Provides: cm5-sd-delay-fix, cm5-sd-fix
+Filename: pool/main/cm5-mmc-fix_1.3.5+git116.3052b12_all.deb
+Size: 5022
+MD5sum: a326d6e02b001e5eb2a1a3325380d797
+SHA1: 3239fb2006053cf00a6672f6b3aa62df6caf9255
+SHA256: 43f9a508d38704839f337891c24a9552c6c48d3ecdbffe2a6d37ebbdae0d6a46
+Section: admin
+Priority: optional
+Homepage: https://github.com/GamingTux/argon-oneup-suite
+Description: Raspberry Pi CM5 / CM5 Lite Empty MicroSD Slot Shutdown Delay Fix
+ Fixes the 30-80s shutdown/reboot hang on Raspberry Pi CM5 Lite when the
+ microSD slot is empty.
+ Patches the BCM2712 SDHCI 100kHz hardware timeout bug in mmc_rescan freqs[],
+ installs cm5-sdcard-fast device-tree overlay to bypass SDIO/eMMC probes, and
+ registers an automatic kernel postinst hook to persist across all apt upgrades.
+ Keeps microSD hotplugging and booting 100% intact.
+
+Package: ksystemstats-rpi5-fix
+Version: 1.3.4+git116.3052b12
+Architecture: arm64
+Maintainer: GamingTux <gamingtux@users.noreply.github.com>
+Depends: libcap2-bin, bash
+Recommends: plasma-systemmonitor, ksystemstats
+Provides: rpi5-kde-sensors-fix
+Filename: pool/main/ksystemstats-rpi5-fix_1.3.4+git116.3052b12_arm64.deb
+Size: 7304
+MD5sum: 18311094d10d62196f51193fc27280c1
+SHA1: 69b48be555f432f4acd4d18a2632c229795278ac
+SHA256: 25b692f6810e7a3edf746adc789194e5a054c06ed08c6fa5539d1a7e6ccb1b4d
+Section: kde
+Priority: optional
+Homepage: https://github.com/GamingTux/argon-oneup-suite
+Description: KDE Plasma 6 Systemmonitor ksystemstats Fix for Raspberry Pi 5 / CM5
+ Fixes KDE Plasma 6 Systemmonitor ksystemstats ARM64 /proc/cpuinfo deadlock
+ (KDE Bug #493093) via private mount namespace and maps cpu_thermal to CPU cards.
+ Includes ksystemstats-ns-helper binary, cpuinfo generator, and systemd service override.
+
+Package: rpi-pishutdown
+Version: 1.3.4+git116.3052b12
+Architecture: all
+Maintainer: GamingTux <gamingtux@users.noreply.github.com>
+Depends: python3, python3-gi, gir1.2-gtk-3.0
+Recommends: rpi-suspend
+Filename: pool/main/rpi-pishutdown_1.3.4+git116.3052b12_all.deb
+Size: 3164
+MD5sum: f2e179012311f6ae8eed41aa0015cb1d
+SHA1: cbf59c4722a99be31b078432dbd88b2eb282a575
+SHA256: cd9da26863e1a5cd6dc17825fbcdd9ecd50d382e1eac6291a4ff3aca21f080d2
+Section: x11
+Priority: optional
+Homepage: https://github.com/GamingTux/argon-oneup-suite
+Description: Standby-enabled Shutdown Dialog for Raspberry Pi OS (Labwc / LXDE)
+ Drop-in replacement for /usr/bin/pishutdown on Raspberry Pi OS.
+ Adds a "Standby (Ruhezustand)" button that interfaces with systemd-suspend
+ and rpi-suspend for low-power sleep mode.
+ Diverts the original /usr/bin/pishutdown safely using dpkg-divert.
+
+Package: rpi-suspend
+Version: 1.7.1
+Architecture: all
+Maintainer: GamingTux <gamingtux@users.noreply.github.com>
+Depends: python3, systemd
+Recommends: iw, rfkill
+Suggests: rpi-pishutdown
+Conflicts: rpi-fake-sleep
+Replaces: rpi-fake-sleep
+Provides: rpi-fake-sleep
+Filename: pool/main/rpi-suspend_1.7.1_all.deb
+Size: 24318
+MD5sum: 7be25e799b1837384110c263091a2d3b
+SHA1: f76f38da3616dd57977c79588863cf7474382da9
+SHA256: a89e0f43d6efb22d0192524d8d02b00f828e2c5e68f6ae30add2c9a5dcd30e8e
+Section: admin
+Priority: optional
+Homepage: https://github.com/GamingTux/rpi-suspend
+Description: Universal Suspend (Hardware S2RAM & Userspace) & Clamshell Manager for Raspberry Pi
+ Enables seamless low-power sleep, hardware Suspend-to-RAM (S2RAM), and laptop
+ clamshell mode on Raspberry Pi 4 / 5 & CM4 / CM5 systems.
+ .
+ Features:
+  - Automatic Hardware S2RAM (mem [deep]) detection on Pi 5 / CM5 kernels + bootloaders
+  - Seamless 10-stage userspace standby fallback on non-S2RAM kernels & Pi 4 (<1ms wake)
+  - Respects pending rpi-eeprom updates & disables incompatible RP1 GPIO wakeups automatically
+  - Standby battery telemetry logging (duration, %/h, average W & mA) in both S2RAM & userspace
+  - Docked Clamshell Mode with automatic post-S2RAM lid-open display & keyboard recovery
+  - Modular hardware profile system (generic, argon-oneup, uconsole, devterm, crowview, pitop4)
+  - Extensible drop-in configs (/etc/rpi-suspend.conf.d/) & hook scripts (/etc/rpi-suspend/hooks.d/)
+
+Package: rpi-vc4-edp
+Version: 1.2.1+git116.3052b12
+Architecture: all
+Maintainer: GamingTux <gamingtux@users.noreply.github.com>
+Depends: bash, xz-utils, make, build-essential, linux-headers-rpi-2712 | linux-headers-raspi | linux-headers-arm64 | linux-headers-rpi-v8 | linux-headers-generic
+Filename: pool/main/rpi-vc4-edp_1.2.1+git116.3052b12_all.deb
+Size: 163174
+MD5sum: b57f861c04099a74b15f287acdb59a88
+SHA1: fe80c2aad41735aa9d06be1df462c7917ffdd2f4
+SHA256: f964f4cbdbf81a7bb89b97b65574d505399abbc05acdf924a8322914fe293b64
+Section: kernel
+Priority: optional
+Homepage: https://github.com/GamingTux/argon-oneup-suite
+Description: Automatic Kernel eDP Patcher for Raspberry Pi CM4 / CM5 Laptops
+ Automatically builds and patches the vc4 DRM kernel module on every kernel
+ upgrade to expose internal HDMI laptop panels as eDP-1. Enables native
+ clamshell standby, instant wake, and desktop lid management. Auto-retires
+ once upstream kernel PR #7732 is merged and released.
+
