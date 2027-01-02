@@ -1,0 +1,51 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Architectures: all arm64
+Codename: stable
+Components: main
+Date: Sat, 02 Jan 2027 11:10:39 +0000
+Description: Argon ONE UP Debian Package Repository
+Label: Argon ONE UP Suite
+Origin: Argon ONE UP
+Suite: stable
+MD5Sum:
+ 92b228b0c4771cc6e69cdcfb76f31d11              210 Release
+ 7fa25eeff002580afb0511d530bba7af            13686 main/binary-all/Packages
+ 8604bd0f1607b2812c9a5b587f01123a             5089 main/binary-all/Packages.gz
+ f1bb6de208a28980393ccc6062834391            16791 main/binary-arm64/Packages
+ fcc194484961d62e064cc8c1ca807f6e             6097 main/binary-arm64/Packages.gz
+SHA1:
+ 71f484530b678d5d67fab6e33a9270e1bd00c5b3              210 Release
+ d94c3141ba58e0c59b07e5779e1572b060993ebb            13686 main/binary-all/Packages
+ 4f3eb239d544d9a49cff68986dde2d324e671662             5089 main/binary-all/Packages.gz
+ 3836a3534dcdc0fb54847d1ab5f39ee3ad5be543            16791 main/binary-arm64/Packages
+ 4fa932beb6fa7a24e31f4337f5159be86a0ca566             6097 main/binary-arm64/Packages.gz
+SHA256:
+ a417fa0d359724776930e4a9afaf8b82dafa62cb40fc6340268f80083f889570              210 Release
+ 2733e7c4ba3fac8cbb9c08b1eee14ba622350bacab3a538f48ac4e8fb83d3216            13686 main/binary-all/Packages
+ 9b6dbd45b2233d5fa2741257d79688ac3124b9354b572180a4d42947bcd78c26             5089 main/binary-all/Packages.gz
+ af9a37004cac94f488f2e4fd9c1cb43ce0b0f6a996ed4308e5b040d195fa69d7            16791 main/binary-arm64/Packages
+ aa8d699c64130381eec619e0d3a4f063f28b2050802e79f8c962b12981b71a0c             6097 main/binary-arm64/Packages.gz
+SHA512:
+ ea0e8e25c8e4424aa5ccae8950e0a1806a5d99459ce8ff7d42a72968b258965261da9ba5ef0d4ca5affe65de36c5f835fd8942e3541744ad6d6a56b5ead01022              210 Release
+ ff078dae606166adfb89269bc9d5ef7bd97b7e57639f3e4657f2084aba9da6ace22a3f791b0e561d74df2c733bea10a284e2df877978ac60b565bce0e3dd0520            13686 main/binary-all/Packages
+ 44413069f5cd4471e6b9f85c1d28ea167d332d73811c79a7e0e421a1728867ddb7d85831062a3639e64f0535e084d25301689e6eb8b50b6acdd3248a39119d18             5089 main/binary-all/Packages.gz
+ 30ec181c2bee219e206b00546194ef893b39f7c508fa8433f0510d8c78a9635d2d9affd18d3d67ca1923b2f3f36d70bb848aa581332c8526ba8d561c41309e15            16791 main/binary-arm64/Packages
+ e8975338292626d48dfb963e9486626c56ddd98f3b311c2e2627e739df2fb2454be032773c4dde4a85af765461a3e7b66705a69c47bca3ec9ad195a3f8d0beca             6097 main/binary-arm64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEuCigaz6dtftggeta8UClVzYTejUFAms42y8ACgkQ8UClVzYT
+ejVWyw//VAsc9VS+1vsrbo1NLivS0p95grHlemykt986iQew1PcjfkDEPQ2C2bzg
+QVVrYkBFcoXOz4CaLFsfkJUA5gf5Z6UFytH1c+h15eXJde0PS5nMY54n5f7Tpobm
+j5uKu9Ivyzws9HOLW7jDExIx4JJW3wFt6aV2FM5BFxmD737vNPV3ALhqXMQQjlLs
+DtLvO85u7W3uqF00TxtmWJcN1mCvyw3DRRJYvP9MslpzsdcN5LDlZPa/AKyupQE8
+8uafnn3vsM7W7PF9NNzhjPhOrQw+O6jpBk2KYJhAlQB5LOSSulEXCGwbkuBPcLdD
+ttk8lHRrpXHs1LyJDsWnCTBNIx0oHwsdwLMBvKBHF5QZP+rwQfrQGiOlj/h18B8o
+DySoXxjUhUHHXo5wxgtWbm++SWYFt5963iSuA7vkIDMDcYRh9t2/w/0UMgNuDrct
+E86kmxCvloVI1jkGJ5Waigq8VaFJk7nsCpTinGlDQi7CWqs35NDPeV0ZwCOxPueZ
+CM0xyO/DQ3SKiI40zh8eAJ8Ql8GEdaBao+jY34FC+SNPHEv6unwXvAMlz/yzXRyN
+6pETSedRa0QVlNL8wtYNUc4Os/5DopkR8eWCcVTHVxMADzd+AHtkrps2d347lhw6
+VzN62Efpqt9df8NcGhti1Mm9iZe75zrjsqSfGKF03Oq9Bh3x/WI=
+=9+IA
+-----END PGP SIGNATURE-----
